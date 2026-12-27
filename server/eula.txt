@@ -1,0 +1,2 @@
+# 把下面改成 true 表示你同意 Minecraft 最终用户许可协议
+eula=true

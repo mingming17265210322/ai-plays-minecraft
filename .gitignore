@@ -1,0 +1,9 @@
+bot/node_modules/
+bot/ai.log
+bot/bot.lock
+server/world/
+server/logs/
+server/libraries/
+server/versions/
+server/*.jar
+*.zip
