@@ -2,36 +2,36 @@
 
 一个会自己玩 Minecraft 的 AI 玩家。它自己砍树、做木板、做工作台、做木镐石镐、挖煤挖铁，你可以在旁边看，也能在聊天栏跟它说话。
 
-> **不想看长文档，只想跑起来** → 看 [安装指南.md](安装指南.md)，一步一步照着点就行。
->
-> **想要开箱即用的完整包**（已经带好服务端和全部依赖）→ 去本仓库的 [Releases](../../releases) 页面下载压缩包，解压就能用。
-
-## 先装这两个
-
-1. **Java 17 或更高版本**（跑服务端用）
-2. **Node.js 18 或更高版本**（跑 AI 用）
-
-装完最好重启一次电脑，让命令行能认到。
-
-## 如果你下的是源码（不是整合包）
-
-GitHub 页面右上角 `Code` → `Download ZIP` 下的是源码，里面没有服务端和依赖。双击 **`install.bat`**，它会自动：
-
-- 检查 Java / Node.js 装了没
-- 下载官方 1.20.1 服务端（约 46 MB）
-- 装好 AI 的依赖
-- 提醒你去填 key
-
-跑完再按下面三步来。
+支持 **Windows** 和 **Linux**（x86_64 / arm64），免费开源。
 
 ## 三步跑起来
 
-1. 打开 `bot/config.json`，把 `llmKey` 填成你的大模型 key。
-   免费申请地址：https://open.bigmodel.cn （注册后在「API Keys」里复制）
-2. 双击 **`start.bat`**，等 20 秒左右。会弹出两个窗口，一个是服务端，一个是 AI，别关它们。
-3. 打开 Minecraft **1.20.1**，多人游戏 → 添加服务器 → 地址填 `127.0.0.1` → 进入。
+### Windows 10 / 11
 
-第一次启动要生成世界，会慢一点，属正常。
+1. 装好 Java 17+ 和 Node.js 18+（装完最好重启一次）
+2. 双击 **`install.bat`**：自动下载 1.20.1 服务端、装 AI 依赖
+3. 打开 `bot\config.json`，把 `llmKey` 填成你的大模型 key（免费申请：https://open.bigmodel.cn）
+4. 双击 **`start.bat`**，打开 Minecraft 1.20.1 → 多人游戏 → 添加服务器 → 地址填 `127.0.0.1` → 进入
+
+### Linux / macOS 终端
+
+```bash
+# 1. 解压后进入目录，运行一键安装
+chmod +x *.sh bot/run.sh
+./install.sh
+
+# 2. 填一个免费的大模型 key
+nano bot/config.json      # 把 llmKey 引号里填上 key
+
+# 3. 启动（后台跑服务端 + AI）
+./start.sh
+```
+
+启动后进游戏连 `127.0.0.1` 就行；收工敲 `./stop.sh` 存盘退出，`./status.sh` 看状态。
+`install.sh` 会自动补 Java / Node 便携版（不需要 sudo）、下载服务端、装 AI 依赖。
+
+> 不想看长文档，只想跑起来 → 看 [安装指南.md](安装指南.md)，一步一步照着点就行。
+> 想要开箱即用的完整包（已带服务端和全部依赖）→ 去本仓库的 [Releases](../../releases) 页面下载压缩包。
 
 ## 跟它说话
 
@@ -51,14 +51,13 @@ GitHub 页面右上角 `Code` → `Download ZIP` 下的是源码，里面没有�
 
 ## 存档在哪
 
-`server/world/` 整个文件夹就是存档，地形、箱子、AI 的背包都在里面。想备份直接复制这个文件夹。
-
-关服务器请双击 `stop.bat`，它会先让服务器把世界存盘再退出，别直接按电源。
+`server/world/` 整个文件夹就是存档，想备份直接复制这个文件夹。
+关服务器用 `stop.bat`（Windows）或 `./stop.sh`（Linux），它会先让服务器把世界存盘再退出。
 
 ## 常见问题
 
-**双击后窗口一闪就没了**
-没装 Node.js，或者装了但没重启电脑。
+**窗口一闪就没了 / 提示找不到 node、java**
+没装 Node.js 或 Java，或者装完没重启电脑。Linux 下直接重跑 `./install.sh`，会自动下便携版。
 
 **进游戏连不上**
 服务端窗口还在加载世界，等它出现 `Done` 再连。
@@ -71,6 +70,6 @@ GitHub 页面右上角 `Code` → `Download ZIP` 下的是源码，里面没有�
 
 ## 说明
 
-- 默认 `online-mode=false`，也就是离线模式，适合本机或局域网自己玩，不要直接开到公网。
+- 默认 `online-mode=false`（离线模式），适合本机或局域网自己玩，不要直接开到公网。
 - 服务端首次启动时的 `eula.txt` 里 `eula=true` 表示你同意 Minecraft 最终用户许可协议。
-- 服务端 jar 不在仓库里（太大），由 `install.bat` 自动下载，或手动放进 `server/`。
+- 服务端 jar 不在仓库里（太大），由 `install.sh` / `install.bat` 自动下载，或手动放进 `server/`。
