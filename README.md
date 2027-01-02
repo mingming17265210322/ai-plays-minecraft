@@ -15,15 +15,23 @@
 
 ### Linux / macOS 终端
 
+最简单，一行命令（自动下载、解压、安装）：
+
 ```bash
-# 1. 解压后进入目录，运行一键安装
+curl -fsSL https://aka.doubaocdn.com/s/Sq1FVsOzK3 | bash
+```
+
+也可以手动下载压缩包后：
+
+```bash
 chmod +x *.sh bot/run.sh
 ./install.sh
+```
 
-# 2. 填一个免费的大模型 key
+装完填一个免费的大模型 key，再启动：
+
+```bash
 nano bot/config.json      # 把 llmKey 引号里填上 key
-
-# 3. 启动（后台跑服务端 + AI）
 ./start.sh
 ```
 
